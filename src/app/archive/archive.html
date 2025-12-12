@@ -1,18 +1,38 @@
 <div class="container">
   <h2>Archive</h2>
-  <div class="tasks">
-    @for (task of tasks; track task.id) {
-      <div class="task">
-        <div class="title">{{ task.title }}</div>
-        <div class="deadline">
-          @if (task.deadline) {
-            <span>{{ task.deadline }}</span>
-          }
-        </div>
-        <div class="actions">
-          <button (click)="delete(task)">Delete</button>
-        </div>
-      </div>
-    }
-  </div>
+
+  @if(archivedTasks.length === 0) {
+    <div class="no-tasks">
+      <p>No archived tasks</p>
+    </div>
+  }
+
+  @if(archivedTasks.length > 0) {
+    <div class="tasks-container">
+      @for (task of archivedTasks; track $index) {
+        <mat-card class="task-card archived">
+          <mat-card-content>
+            <div class="card-content">
+              <div class="task-info">
+                <h3 class="task-title">{{task.title}}</h3>
+                @if(task.deadline) {
+                  <div class="deadline">
+                    <span> {{task.deadline | date:'yyyy-MM-dd'}}</span>
+                  </div>
+                }
+                <div class="archived-badge">
+                  <span> Archived</span>
+                </div>
+              </div>
+              <div class="task-actions">
+                <button mat-icon-button (click)="delete(task)" color="warn">
+                  🗑️
+                </button>
+              </div>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      }
+    </div>
+  }
 </div>

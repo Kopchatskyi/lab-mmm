@@ -1,49 +1,46 @@
-header {
-  text-align: center;
-  margin-bottom: 30px;
+
+mat-toolbar {
+  padding: 0 20px;
 }
 
-header h1 {
-  color: #333;
-  margin-bottom: 15px;
+mat-toolbar h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 500;
 }
 
-nav {
-  background-color: #f8f9fa;
-  padding: 10px 0;
-  border-radius: 4px;
+.spacer {
+  flex: 1 1 auto;
+}
+
+.container {
+  padding: 20px;
+  max-width: 1200px;
   margin: 0 auto;
-  max-width: 700px;
 }
 
-nav a {
+
+.active {
+  background-color: rgba(0, 0, 0, 0.1) !important;
+  font-weight: bold;
+}
+
+
+a[mat-chip-option] {
   text-decoration: none;
-  color: #495057;
-  font-size: 16px;
-  margin: 0 15px;
-  padding: 8px 16px;
-  border-radius: 4px;
-  transition: all 0.3s;
+  color: inherit;
+  cursor: pointer;
 }
 
-nav a:hover {
-  background-color: #e9ecef;
-  color: #212529;
+a[mat-chip-option]:hover {
+  background-color: rgba(0, 0, 0, 0.05);
 }
 
-nav a.active {
-  background-color: #007bff;
-  color: white;
-}
-
-.router-outlet {
-  min-height: 400px;
-}
 
 footer {
   text-align: center;
-  margin-top: 40px;
   padding: 20px;
-  color: #6c757d;
-  border-top: 1px solid #dee2e6;
+  color: #666;
+  border-top: 1px solid #eee;
+  margin-top: 40px;
 }
